@@ -15,3 +15,9 @@ document.addEventListener('DOMContentLoaded', () => {
         window.location.href = "finalizar.html";
     });
 });
+
+const verMenu = document.querySelector(".header__menu-btn");
+const menuNav = document.querySelector(".header__nav");
+verMenu.addEventListener("click", () => {
+    menuNav.classList.toggle("header__nav--open");
+});

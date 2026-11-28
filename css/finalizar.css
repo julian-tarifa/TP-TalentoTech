@@ -5,7 +5,7 @@
     width: 100%;
     max-width: 1200px;
     margin: 0 auto;
-    padding: 20px;
+    padding: 50px 20px;
     display: grid;
     grid-template-columns: 1fr;
     gap: 30px;
@@ -16,16 +16,27 @@
     text-align: center;
 }
 
-/* Quitamos el margin: 50px 0 que hereda de .products en styles.css */
 .checkout .products {
     margin: 0;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.checkout .form {
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
 }
 
 .products__title, .form__title {
-    font-size: 2.5rem;
+    font-size: clamp(1.25rem, 2dvw, 1.6rem);
+    text-align: center;
 }
-
-/* FILA DE CADA PRODUCTO EN EL CARRITO (para usar después desde finalizar.js) */
 
 .products__list {
     display: flex;
@@ -36,13 +47,69 @@
 
 .products__item {
     display: grid;
-    grid-template-columns: 60px 1fr auto auto;
+    grid-template-columns: 60px 1fr auto;
     align-items: center;
     gap: 12px;
     padding: 10px;
-    background-color: #fff;
-    border: 1.5px solid #7af;
+    height: 100px;
+    background-color: #eee4;
+    border: 1px solid #ddd;
     border-radius: 6px;
+}
+
+.products__delete {
+    background: transparent;
+    border: none;
+    color: #678;
+    padding: 6px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.products__delete:hover {
+    background-color: #fee;
+    color: #d22;
+}
+
+.products__image {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+}
+
+.products__name {
+    font-size: 1rem;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.products__total {
+    display: flex;
+    justify-content: right;
+    padding: 12px 10px;
+    margin: 14px 0;
+    border-top: 1px solid #cde;
+    border-bottom: 1px solid #cde;
+    gap: 20px;
+}
+
+.products__total-text {
+    font-size: 1.45rem;
+    font-weight: bold;
+    color: #345;
+}
+
+.products__total-amount {
+    font-size: 1.45rem;
+    font-weight: bold;
+    color: #012;
 }
 
 .products__button{
@@ -56,18 +123,14 @@
 
 /* FORMULARIO */
 
-.form__title{
-    justify-self: center;
-}
-
 .form__container {
     display: flex;
     flex-direction: column;
     gap: 10px;
     margin-top: 20px;
     padding: 15px;
-    background-color: #fff;
-    border: 1.5px solid #7af;
+    background-color: #eee4;
+    border: 1px solid #ccc;
     border-radius: 6px;
 }
 

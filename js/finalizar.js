@@ -7,34 +7,60 @@ function limpiarListaProductos(){
     actualizarContadorCarrito();
 }
 
-// Mostrar el contenido del carrito en la interfaz
+// Renderizar los productos del carrito y actualizar el total
+function renderizarCarrito() {
+    const productosLista = document.getElementById('products-list');
+    const totalCompra = document.getElementById('total-amount');
+    const carrito = obtenerCarrito();
+
+    if (carrito.length === 0) {
+        limpiarListaProductos();
+        return;
+    }
+
+    let html = '';
+    carrito.forEach((producto) => {
+        html += `
+            <article class="products__item">
+                <img class="products__image" src="${producto.imagen}" alt="${producto.titulo}">
+                <div class="products__content">
+                    <h3 class="products__name">${producto.titulo}</h3>
+                    <p class="products__price">Precio: $${producto.precio}</p>
+                    <p class="products__quantity">Cantidad: ${producto.cantidad}</p>
+                </div>
+                <button class="products__delete" type="button" data-id="${producto.id}" aria-label="Eliminar producto">
+                    <span class="material-symbols-outlined">delete</span>
+                </button>
+            </article>
+        `;
+    });
+
+    productosLista.innerHTML = html;
+    totalCompra.textContent = `$${calcularTotal().toFixed(2)}`;
+}
+
+// Mostrar el contenido del carrito y escuchar eliminación individual
 document.addEventListener('DOMContentLoaded', () => {
     actualizarContadorCarrito();
-    const carrito = obtenerCarrito();
-    const totalCompra = document.getElementById('total-amount');
-    let total = 0;
-    if (carrito.length != 0){
-        const productosLista = document.getElementById('products-list');
-        productosLista.innerHTML = '';
-        let html = '';
-        carrito.forEach((producto) => {
-            html += `
-                <article class="products__item">
-                    <img class="products__image" src="${producto.imagen}" alt="${producto.titulo}">
-                    <div class="products__content">
-                        <h3 class="products__name">${producto.titulo}</h3>
-                        <p class="products__price">Precio: $${producto.precio}</p>
-                        <p class="products__quantity">Cantidad: ${producto.cantidad}</p>
-                    </div>
-                </article>
-            `;
-            total += producto.precio * producto.cantidad;
-        })
-        productosLista.innerHTML = html;
-    } else{
-        document.getElementById('products-list').innerHTML = '<p class="products__empty">Tu carrito está vacío.</p>';
-    };
-    totalCompra.textContent = `$${total.toFixed(2)}`;
+    renderizarCarrito();
+
+    const productosLista = document.getElementById('products-list');
+    productosLista.addEventListener('click', (e) => {
+        const botonEliminar = e.target.closest('.products__delete');
+        if (botonEliminar) {
+            const id = Number(botonEliminar.dataset.id);
+            eliminarProducto(id);
+            renderizarCarrito();
+            Swal.fire({
+                toast: true,
+                position: 'top-end',
+                icon: 'info',
+                title: 'Producto eliminado',
+                showConfirmButton: false,
+                timer: 1200,
+            });
+        }
+    });
 });
 
 // Función para vaciar el carrito con confirmación
@@ -113,4 +139,10 @@ form.addEventListener('submit', (e) => {
             });
         }
     });
+});
+
+const verMenu = document.querySelector(".header__menu-btn");
+const menuNav = document.querySelector(".header__nav");
+verMenu.addEventListener("click", () => {
+    menuNav.classList.toggle("header__nav--open");
 });

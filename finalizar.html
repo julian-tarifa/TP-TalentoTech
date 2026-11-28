@@ -14,7 +14,7 @@
     
     <header class="header">
         <img class="header__logo" src="imagenes/logo.png" alt="Logo de la empresa">
-        <nav class="header__nav">
+        <nav class="header__nav" id="header-nav">
             <ul class="header__nav-list">
                 <li><a class="header__nav-link" href="index.html">Inicio</a></li>
                 <li><a class="header__nav-link" href="catalogo.html">Catálogo</a></li>
@@ -22,11 +22,15 @@
                 <li><a class="header__nav-link" href="contacto.html">Contacto</a></li>
             </ul>
         </nav>
+        <button type="button" class="header__menu-btn" aria-label="Abrir menú">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
         <div class="header__icons">
             <button type="button" class="header__contenedor-carrito" aria-label="Ver carrito de compras">
                 <span class="material-symbols-outlined" id="header__icon-cart">shopping_cart</span>
                 <span class="header__contador-carrito" id="contador-carrito">0</span>
             </button>
+
             <!-- <span class="material-symbols-outlined" id="header__icon-login">login</span> -->
         </div>
     </header>
