@@ -20,6 +20,7 @@ function cargarProductos() {
         });
 }
 
+// Función para mostrar los productos en el contenedor
 function mostrarProductos(productos) {
     const productosContainer = document.getElementById('products-container');
     productosContainer.innerHTML = '';

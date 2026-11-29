@@ -1,4 +1,4 @@
-/* LAYOUT PRINCIPAL DEL CHECKOUT (MOBILE FIRST: 1 COLUMNA) */
+/* CHECKOUT (MOBILE FIRST: 1 COLUMNA) */
 
 .checkout {
     flex: 1;
@@ -149,7 +149,6 @@
         grid-template-columns: 2fr 1fr;
     }
 
-    /* El h1 ocupa todo el ancho arriba de las 2 columnas */
     .checkout .hero__title {
         grid-column: 1 / -1;
     }
